@@ -49,6 +49,15 @@ img, video { display: block; max-width: 100%; height: auto; }
 .top nav a { font-weight: 500; font-size: 1rem; text-decoration: none; padding: 8px 0; }
 .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
 
+/* the frog prints out of a logo under the mouse (logo.js) */
+
+.print { position: relative; display: block; flex: none; }
+.print canvas { position: absolute; left: -.44%; width: 100.88%; pointer-events: none; visibility: hidden; }
+.printing canvas { visibility: visible; }
+.printing img { visibility: hidden; }
+/* white pictures, black on white paper */
+.sheet .print canvas { filter: invert(1); }
+
 /* the first screen: the forest at night, with the name in its dark sky */
 
 .top.over { position: absolute; inset: 0 0 auto; z-index: 2; }
@@ -69,8 +78,6 @@ img, video { display: block; max-width: 100%; height: auto; }
 
 .band { position: relative; border-block: 1px solid var(--line); padding: 20px 0; }
 .band video { width: 100%; height: auto; }
-.pause { font: 500 1rem/1 var(--sans); color: var(--soft); background: none; border: 0; padding: 14px 6px; cursor: pointer; text-decoration: underline; text-underline-offset: .3em; position: absolute; top: 8px; right: calc(var(--pad) - 6px); }
-.pause:hover { color: var(--ink); }
 
 .intro {
   display: flex;
@@ -183,7 +190,8 @@ img, video { display: block; max-width: 100%; height: auto; }
 }
 .sheet p { font-size: clamp(1.1rem, 1rem + .45vw, 1.35rem); line-height: 1.55; }
 .sheet p:last-child { margin: 0; }
-.sheet img { width: min(100%, 380px); justify-self: center; }
+.sheet .print { width: min(100%, 380px); justify-self: center; }
+.sheet img { width: 100%; }
 .links { display: flex; flex-wrap: wrap; gap: 14px; }
 @media (min-width: 860px) { .sheet-in { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
 

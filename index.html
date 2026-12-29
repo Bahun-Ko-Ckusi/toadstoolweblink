@@ -19,12 +19,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
 <header class="top over">
-  <a class="home" href="./" aria-label="Toadstool by Beldangi Fax Machine, home"><img src="gallery/logo.svg?v=4" width="680" height="841" alt=""></a>
+  <a class="home" href="./" aria-label="Toadstool by Beldangi Fax Machine, home"><img data-print="print" data-frog src="gallery/logo.svg?v=4" width="680" height="841" alt=""></a>
   <nav aria-label="Main">
     <a href="#game">The game</a>
     <a href="#lab">The lab</a>
@@ -85,7 +85,6 @@
   <!-- the game's own mushroom models, turning -->
   <div class="band">
     <video class="moving" src="gallery/mushrooms.mp4?v=4" poster="gallery/mushrooms.jpg?v=4" width="1920" height="640" muted loop playsinline preload="none" aria-hidden="true"></video>
-    <button type="button" class="pause" id="pause">Pause</button>
   </div>
 
   <section class="block" id="lab">
@@ -128,7 +127,7 @@
 
   <!-- the free game for younger players. It has nothing of the 18+ game in it -->
   <section class="block roblox" id="roblox">
-    <img src="gallery/roblox.jpg?v=4" width="767" height="432" loading="lazy" decoding="async" alt="A frog in a pink apron holding a mushroom, on a meadow next to a tree stump house. The Toad Stool logo is above.">
+    <img src="gallery/roblox.jpg?v=5" width="768" height="432" loading="lazy" decoding="async" alt="Seven frogs in mushroom hats and coloured shirts on a meadow with big trees, in Toad Stool on Roblox.">
     <div>
       <h2>Toad Stool on Roblox</h2>
       <p>A free, separate game for a younger audience. We made it ourselves to deter copies of Toadstool on Roblox.</p>
@@ -147,7 +146,7 @@
         <p class="links"><a class="btn" href="https://beldangifaxmachine.com/">Visit the studio</a>
         <a class="btn" href="https://beldangifaxmachine.com/contact.html">Contact us</a></p>
       </div>
-      <img src="gallery/logo_black.svg?v=4" width="680" height="841" loading="lazy" alt="The Toadstool logo: a frog with spiral eyes coming out of an old fax machine that says Beldangi Fax Machine.">
+      <img data-print="print" data-frog src="gallery/logo_black.svg?v=4" width="680" height="841" loading="lazy" alt="The Toadstool logo: a frog with spiral eyes coming out of an old fax machine that says Beldangi Fax Machine.">
     </div>
   </section>
 </main>
@@ -169,24 +168,15 @@
   <div class="viewer-media"></div>
 </dialog>
 
+<script src="logo.js?v=5" data-pictures="gallery/"></script>
 <script>
   // Films without sound only run while somebody sees them, and not at all if less motion is asked for.
   const moving = document.querySelectorAll('.moving');
-  const pause = document.getElementById('pause');
-  let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const seen = new Set();
-  function move() {
-    moving.forEach(video => {
-      if (seen.has(video) && !stopped) video.play().catch(() => {}); else video.pause();
-    });
-    pause.textContent = stopped ? 'Play' : 'Pause';
-  }
-  const watcher = new IntersectionObserver(changes => {
-    changes.forEach(change => { if (change.isIntersecting) seen.add(change.target); else seen.delete(change.target); });
-    move();
-  });
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const watcher = new IntersectionObserver(changes => changes.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting && !calm) target.play().catch(() => {}); else target.pause();
+  }));
   moving.forEach(video => watcher.observe(video));
-  pause.addEventListener('click', () => { stopped = !stopped; move(); });
 
   // Click a screenshot to see it large.
   const viewer = document.querySelector('.viewer');

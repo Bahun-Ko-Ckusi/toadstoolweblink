@@ -25,7 +25,8 @@ p { color: var(--muted); max-width: 60ch; margin-bottom: 16px; }
 
 /* nav */
 .nav { position: absolute; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 22px 32px; }
-.wordmark { font-weight: 700; font-size: 1.05rem; }
+.wordmark { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 1.05rem; }
+.wordmark img { width: 84px; height: auto; background: #000; border-radius: 12px; padding: 8px 10px; }
 .nav nav { display: flex; gap: 26px; font-size: 0.92rem; }
 .nav nav a { color: rgba(236,228,212,0.8); }
 .nav nav a:hover { color: var(--accent); }

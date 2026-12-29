@@ -22,6 +22,12 @@ p { color: var(--muted); max-width: 60ch; margin-bottom: 16px; }
 
 .btn { display: inline-block; background: var(--accent); color: #17110a; font-weight: 700; padding: 14px 22px; margin-top: 8px; }
 .btn:hover { background: #ffb64d; }
+.btn-line { background: none; color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.btn-line:hover { background: var(--text); color: #17110a; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.hero-links .btn { margin-top: 0; }
+.steam { display: inline-flex; align-items: center; gap: 12px; }
+.steam svg { flex: none; width: 24px; height: 24px; fill: currentColor; }
 
 /* nav */
 .nav { position: absolute; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 22px 32px; }
@@ -46,7 +52,7 @@ p { color: var(--muted); max-width: 60ch; margin-bottom: 16px; }
 .narrow { max-width: 720px; }
 .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; }
 
-.video-frame video { width: 100%; background: #000; }
+.video-frame video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
 
 .controls { margin-top: 14px; border-top: 1px solid var(--line); }
 .controls div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
@@ -75,6 +81,7 @@ p { color: var(--muted); max-width: 60ch; margin-bottom: 16px; }
     .hero-shade { background: linear-gradient(0deg, rgba(14,12,10,0.95) 0%, rgba(14,12,10,0.4) 60%, rgba(14,12,10,0.2) 100%); }
     .hero-text { padding: 0 20px 40px; }
     .block { padding: 60px 20px; }
+    .footer { padding: 28px 20px 48px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -91,7 +98,7 @@ p { color: var(--muted); max-width: 60ch; margin-bottom: 16px; }
 @media (max-width: 640px) { .videos { grid-template-columns: 1fr; } }
 
 /* quiet LLC line */
-.fine { flex-basis: 100%; margin: 6px 0 0; font-size: 0.68rem; color: #6b6354; opacity: 0.8; }
+.fine { flex-basis: 100%; margin: 6px 0 0; font-size: 0.75rem; color: #8d826f; }
 .footer nav + .fine { text-align: left; }
 
 /* age + content notices */

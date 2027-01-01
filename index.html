@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -27,7 +27,6 @@
   <a class="home" href="./" aria-label="Toadstool by Beldangi Fax Machine, home"><img data-print="print" data-frog src="gallery/logo.svg?v=4" width="680" height="841" alt=""></a>
   <nav aria-label="Main">
     <a href="#game">The game</a>
-    <a href="#lab">The lab</a>
     <a href="#roblox">Roblox</a>
     <a href="https://beldangifaxmachine.com/">Studio</a>
   </nav>
@@ -56,12 +55,11 @@
 
   <section class="block" id="game" aria-labelledby="game-title">
     <div class="game">
-      <h2 id="game-title">Run your own mushroom lab</h2>
+      <h2 id="game-title">A toad, a cave and a lot of mushrooms</h2>
       <div>
-        <p>You do all of the lab work yourself: agar, culturing, setup, and running your own mycology
-        lab to grow mushrooms.</p>
-        <p>Early access has every mushroom in a small simulator. You get the whole lab and an outside area, NPCs to talk to,
-        a library to look around, and orders you can place to have supplies delivered to the lab.</p>
+        <p>You play a toad who lives in the forest. Mushrooms grow on the logs, on the stumps and in the grass. The magic
+        ones change what the toad sees: the ground breathes, the trees bend, and the colours come apart.</p>
+        <p>Early access is a small simulator with every mushroom in it.</p>
         <p>It is coming soon to Steam for PC, for about $14. A full storyline follows in about six to nine months, and early
         supporters will get an early access badge later on.</p>
       </div>
@@ -71,46 +69,13 @@
         <img src="gallery/rain-1600.webp" srcset="gallery/rain-800.webp 800w, gallery/rain-1600.webp 1600w" sizes="(max-width: 700px) 82vw, 50vw" width="1600" height="900" loading="lazy" decoding="async" alt="Rain at night over a fallen tree, with white mushrooms in the grass beside it."></button></li>
       <li><button class="shot" type="button" aria-label="View larger: mushrooms on a tree stump">
         <img src="gallery/stump-1600.webp" srcset="gallery/stump-800.webp 800w, gallery/stump-1600.webp 1600w" sizes="(max-width: 700px) 82vw, 50vw" width="1600" height="900" loading="lazy" decoding="async" alt="Three small brown mushrooms and moss on a tree stump in tall grass."></button></li>
-      <li><button class="shot" type="button" aria-label="View larger: the title screen">
-        <img src="gallery/title-screen-1600.webp" srcset="gallery/title-screen-800.webp 800w, gallery/title-screen-1600.webp 1600w" sizes="(max-width: 700px) 82vw, 50vw" width="1513" height="851" loading="lazy" decoding="async" alt="The title screen: mushrooms growing on a white block in a wooden room full of shelves with mushrooms."></button></li>
     </ul>
   </section>
 
   <!-- the game's own mushrooms -->
   <img class="band" src="gallery/grown.webp" width="1739" height="800" loading="lazy" decoding="async" alt="Seven kinds of mushrooms from the game in a row.">
 
-  <section class="block" id="lab">
-    <h2>Work in the lab</h2>
-    <ul class="clips" id="gameplay">
-      <li>
-        <video class="moving" src="gallery/swab.mp4?v=4" poster="gallery/swab.jpg?v=4" width="960" height="524" muted loop playsinline preload="none" aria-label="A red toad hand swabs spores onto a yellow agar dish."></video>
-        <h3>Swab</h3>
-        <p>Put spores on a dish of agar. Press too hard or work in dirty air and something else grows.</p>
-      </li>
-      <li>
-        <video class="moving" src="gallery/cut.mp4?v=4" poster="gallery/cut.jpg?v=4" width="960" height="524" muted loop playsinline preload="none" aria-label="A knife cuts a dish full of mycelium into pieces."></video>
-        <h3>Cut</h3>
-        <p>Cut the best parts of the mycelium out and move them to a grain bag.</p>
-      </li>
-      <li>
-        <img src="gallery/mushroompedia.jpg" width="1128" height="634" loading="lazy" decoding="async" alt="The lab computer showing a page about a mushroom.">
-        <h3>Look it up</h3>
-        <p>Every mushroom has a page on the lab computer.</p>
-      </li>
-    </ul>
-    <p class="early">Clips from early test versions. <a href="gallery/beta-gameplay.mp4">Watch six minutes of early gameplay</a></p>
-  </section>
-
-  <section class="block trip" id="trip">
-    <video controls preload="none" playsinline src="gallery/trip-forest.mp4?v=4" poster="gallery/trip-forest.jpg?v=4" width="630" height="710" aria-label="The forest bends and changes colour after eating a mushroom."></video>
-    <div>
-      <h2>Then you eat one</h2>
-      <p>Magic mushrooms change what the toad sees. The ground breathes, the trees bend, and the colours come apart.</p>
-      <p class="quiet">The video has moving and changing colours. It only plays when you start it.</p>
-    </div>
-  </section>
-
-  <section class="block notice-block">
+  <section class="block">
       <p class="warn"><strong>18+ only. Shows drug use (psilocybin) and intense flashing lights.</strong>
       Toadstool is for adults 18 and over. It depicts the growing and use of psilocybin mushrooms and other drugs, and some scenes have intense flashing colours. The game shows a content warning every time it starts. It is fiction: never eat a wild mushroom because of anything you saw in it. <a href="age.html">18+ content notice</a></p>
   </section>
@@ -165,14 +130,6 @@
 
 <script src="logo.js?v=5" data-pictures="gallery/"></script>
 <script>
-  // Films without sound only run while somebody sees them, and not at all if less motion is asked for.
-  const moving = document.querySelectorAll('.moving');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const watcher = new IntersectionObserver(changes => changes.forEach(({ target, isIntersecting }) => {
-    if (isIntersecting && !calm) target.play().catch(() => {}); else target.pause();
-  }));
-  moving.forEach(video => watcher.observe(video));
-
   // The Steam button comes along once the one at the top has scrolled away.
   const follow = document.querySelector('.follow');
   new IntersectionObserver(([{ isIntersecting }]) => {
